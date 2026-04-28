@@ -1,0 +1,64 @@
+### Регистрация
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "meow",
+  "password": "meow",
+  "email": "meow@meow.ru",
+  "phone": "+79999999999",
+  "telegram": ""
+}
+
+### Логин
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "meow",
+  "password": "meow"
+}
+
+### Генерация OTP кода
+POST http://localhost:8080/api/otp/generate
+Content-Type: application/json
+Authorization: Bearer REPLACE_WITH_TOKEN
+
+{
+    "username": "meow",
+    "operationId": "transaction_1",
+    "channel": "email"
+}
+
+### Валидация OTP кода
+POST http://localhost:8080/api/otp/validate
+Content-Type: application/json
+Authorization: Bearer REPLACE_WITH_TOKEN
+
+{
+  "username": "meow",
+  "operationId": "transaction_1",
+  "code": "833293"
+}
+
+### Список пользователей
+GET http://localhost:8080/api/admin/users
+Authorization: Bearer REPLACE_WITH_TOKEN
+
+### Удаление пользователя
+DELETE http://localhost:8080/api/admin/users/1
+Authorization: Bearer REPLACE_WITH_TOKEN
+
+### Конфиг
+GET http://localhost:8080/api/admin/config
+Authorization: Bearer REPLACE_WITH_TOKEN
+
+### Обновление конфига
+PUT http://localhost:8080/api/admin/config
+Content-Type: application/json
+Authorization: Bearer REPLACE_WITH_TOKEN
+
+{
+  "codeLength": 8,
+  "lifetimeSeconds": 90
+}
